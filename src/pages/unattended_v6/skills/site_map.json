@@ -1,0 +1,159 @@
+{
+  "version": "1.0",
+  "updated": "2026-10-20",
+  "base_url": "/v6",
+  "notes": "V6 七步站点地图。buttons 以当前 page.py P0 UI 为准；planned_buttons 为《无人值守V6升级方案》中待合并的按钮。导航只高亮/给路径，不自动点击、不自动提交。",
+  "pages": [
+    {
+      "id": "v6",
+      "url": "/v6",
+      "title": "无人值守 V6",
+      "step": 0,
+      "note": "入口；未定位到具体步骤时从①开始"
+    },
+    {
+      "id": "v6_step1",
+      "url": "/v6?step=1",
+      "title": "输入统一",
+      "step": 1
+    },
+    {
+      "id": "v6_step2",
+      "url": "/v6?step=2",
+      "title": "故事开发",
+      "step": 2
+    },
+    {
+      "id": "v6_step3",
+      "url": "/v6?step=3",
+      "title": "剧本定稿",
+      "step": 3
+    },
+    {
+      "id": "v6_step4",
+      "url": "/v6?step=4",
+      "title": "资产合同",
+      "step": 4
+    },
+    {
+      "id": "v6_step5",
+      "url": "/v6?step=5",
+      "title": "分镜分段",
+      "step": 5
+    },
+    {
+      "id": "v6_step6",
+      "url": "/v6?step=6",
+      "title": "开拍",
+      "step": 6
+    },
+    {
+      "id": "v6_step7",
+      "url": "/v6?step=7",
+      "title": "成片审查",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "id": "step1_input",
+      "page": "v6_step1",
+      "url": "/v6?step=1",
+      "step": 1,
+      "title": "输入统一",
+      "question": "你手里是什么？",
+      "keywords": ["输入", "导入", "上传", "一句话"],
+      "buttons": ["一句话", "小说 / 剧本", "上传文件", "运行本步"],
+      "recommended": "粘贴或上传后点「运行本步」",
+      "fallback": "先粘贴文本或上传 TXT / MD / DOCX；没有素材就点「一句话」写“谁 + 做了什么 + 结果/悬念”。",
+      "next": "v6_step2",
+      "status": "p0"
+    },
+    {
+      "id": "step2_story",
+      "page": "v6_step2",
+      "url": "/v6?step=2",
+      "step": 2,
+      "title": "故事开发",
+      "question": "这一集给谁看、多长？",
+      "keywords": ["故事", "分集", "集数", "时长", "画风"],
+      "buttons": ["45 秒", "75 秒（推荐）", "90 秒", "让 Agent 推荐", "运行本步"],
+      "recommended": "75 秒（推荐）",
+      "fallback": "先完成①输入统一并点「运行本步」；按钮灰了回①粘贴/上传素材。",
+      "next": "v6_step3",
+      "status": "p0"
+    },
+    {
+      "id": "step3_script",
+      "page": "v6_step3",
+      "url": "/v6?step=3",
+      "step": 3,
+      "title": "剧本定稿",
+      "question": "这集要解决什么？",
+      "keywords": ["剧本", "联系表", "台词"],
+      "buttons": ["生成剧本定稿", "先看故事", "运行本步"],
+      "recommended": "生成剧本定稿",
+      "fallback": "先完成②故事开发并点「运行本步」；台词一字不改，只改怎么拍。",
+      "next": "v6_step4",
+      "status": "p0"
+    },
+    {
+      "id": "step4_assets",
+      "page": "v6_step4",
+      "url": "/v6?step=4",
+      "step": 4,
+      "title": "资产合同",
+      "question": "先定画风方向，再出图",
+      "keywords": ["资产", "三视图", "图片", "字体"],
+      "buttons": ["真人电影感", "3D 国漫", "2D 动画", "让 Agent 推荐", "运行本步"],
+      "recommended": "按题材推荐画风；三视图一次生成",
+      "fallback": "先完成③剧本定稿；按钮灰了回③点「运行本步」。未批准资产不能进第⑤步。",
+      "next": "v6_step5",
+      "status": "p0"
+    },
+    {
+      "id": "step5_segments",
+      "page": "v6_step5",
+      "url": "/v6?step=5",
+      "step": 5,
+      "title": "分镜分段",
+      "question": "怎么生成？",
+      "keywords": ["分段", "分镜", "提示词", "FL2V", "R2V", "字幕", "声音"],
+      "buttons": ["按推荐走", "我要改模式", "运行本步"],
+      "recommended": "按推荐走：有台词 R2V + tts_lock；文字/精确构图 FL2V",
+      "fallback": "先完成④资产合同并批准全部资产；按钮灰了回④确认资产状态。",
+      "next": "v6_step6",
+      "status": "p0"
+    },
+    {
+      "id": "step6_shoot",
+      "page": "v6_step6",
+      "url": "/v6?step=6",
+      "step": 6,
+      "title": "开拍",
+      "question": "生成几条候选？",
+      "keywords": ["开拍", "生成视频", "候选"],
+      "buttons": ["回到①", "看方案", "运行本步"],
+      "planned_buttons": ["1 条", "3 条（推荐）", "5 条", "开拍"],
+      "recommended": "每段 3 条候选，先过硬指标再做 ASR QC",
+      "fallback": "P0 先完成①–⑤；⑥按第⑤步冻结方案生成。按钮灰了先回⑤确认分段和模式。",
+      "next": "v6_step7",
+      "status": "planned"
+    },
+    {
+      "id": "step7_review",
+      "page": "v6_step7",
+      "url": "/v6?step=7",
+      "step": 7,
+      "title": "成片审查",
+      "question": "哪里不对？",
+      "keywords": ["剪辑", "成片", "审查", "导出"],
+      "buttons": ["回到①", "看方案", "运行本步"],
+      "planned_buttons": ["通过", "不通过+修改意见", "剪辑", "导出成片"],
+      "recommended": "能剪辑解决的不重生成；先记成本账",
+      "fallback": "P0 先完成①–⑥；⑦看片只说“看到了什么”。按钮灰了先回⑥确认已出片。",
+      "next": "",
+      "status": "planned"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "updated": "2026-09-12",
+  "mode": "warn_only",
+  "enabled_pages": ["chain_r2v", "chain_i2v_speed", "chain_t2v_speed"],
+  "notes": "warn_only=只产校验报告不改内容；enabled_pages 控制哪些页面在提交前跑装配校验（热生效：每次提交前重读本文件）"
+}

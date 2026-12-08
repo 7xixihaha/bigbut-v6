@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+data
+work
+output
+logs
+.env
+.env.*
+*.db
+*.sqlite*
+.pytest_cache
+dist
+build

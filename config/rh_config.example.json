@@ -1,0 +1,22 @@
+{
+  "active_region": "ai",
+  "default_channel": "official",
+  "ai": {
+    "consumer_api_key": "",
+    "enterprise_api_key": "",
+    "timeout": 300,
+    "llm_text_model": "your-text-model",
+    "llm_vision_model": "your-vision-model",
+    "active_for_text": false,
+    "active_for_vision": false
+  },
+  "cn": {
+    "consumer_api_key": "",
+    "enterprise_api_key": "",
+    "timeout": 360,
+    "llm_text_model": "your-text-model",
+    "llm_vision_model": "your-vision-model",
+    "active_for_text": false,
+    "active_for_vision": false
+  }
+}

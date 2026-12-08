@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIGBUT V6 · 商务合作 / Commercial License</title>
+<style>
+  :root {
+    --ink:#0b1b33;
+    --muted:#5f6b7a;
+    --line:#dde4ee;
+    --soft:#f5f8fc;
+    --accent:#2f6fed;
+    --accent-dark:#1f55c7;
+    --white:#fff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; background:
+      radial-gradient(circle at 10% 0%, #e9f0ff 0, transparent 34%),
+      radial-gradient(circle at 100% 20%, #f1f6ff 0, transparent 28%), #f7f9fc;
+    color:var(--ink); font-family: Inter, "PingFang SC", "Noto Sans SC",
+      system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 54px 20px 70px; }
+  .brand { display:flex; align-items:center; gap:12px; margin-bottom:32px; }
+  .logo { width:44px; height:44px; border-radius:13px; display:grid;
+    place-items:center; color:#fff; font-weight:800; font-size:18px;
+    background:linear-gradient(135deg,#2f6fed,#79a3ff); }
+  .brand strong { font-size:19px; letter-spacing:.2px; }
+  .brand span { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+  .card { background:var(--white); border:1px solid var(--line); border-radius:20px;
+    padding:34px; box-shadow:0 18px 60px rgba(17,38,74,.09); }
+  h1 { font-size:30px; line-height:1.25; margin:0 0 10px; letter-spacing:-.4px; }
+  .sub { color:var(--muted); font-size:15px; line-height:1.75; margin:0 0 26px; }
+  .grid { display:grid; grid-template-columns:1fr 236px; gap:30px; align-items:start; }
+  .emailbox { background:var(--soft); border:1px solid var(--line); border-radius:14px;
+    padding:18px 20px; margin:20px 0; }
+  .k { color:var(--muted); font-size:11px; letter-spacing:.12em;
+    text-transform:uppercase; margin-bottom:7px; }
+  .email { font-size:21px; font-weight:750; text-decoration:none; color:var(--accent);
+    word-break:break-all; }
+  .email:hover { color:var(--accent-dark); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:12px; background:var(--accent); color:#fff; border:0; border-radius:10px;
+    padding:11px 18px; font-size:14px; font-weight:650; cursor:pointer; }
+  .btn:hover { background:var(--accent-dark); }
+  .qr { text-align:center; }
+  .qr img { width:100%; max-width:220px; border:1px solid var(--line);
+    border-radius:14px; background:#fff; padding:8px; }
+  .qr p { color:var(--muted); font-size:12px; line-height:1.6; margin:10px 0 0; }
+  h2 { font-size:15px; margin:28px 0 9px; }
+  ul { margin:0; padding-left:20px; color:var(--muted); font-size:13.5px; line-height:1.8; }
+  .note { border-top:1px solid var(--line); margin-top:26px; padding-top:18px;
+    color:var(--muted); font-size:12px; line-height:1.75; }
+  .pill { display:inline-block; border:1px solid var(--line); border-radius:999px;
+    color:var(--muted); font-size:11.5px; padding:4px 10px; margin-bottom:16px; }
+  a { color:var(--accent); }
+  @media (max-width:680px) {
+    main { padding-top:28px; }
+    .card { padding:24px 20px; border-radius:16px; }
+    .grid { grid-template-columns:1fr; }
+    .qr { order:-1; }
+    h1 { font-size:25px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="logo">B</div>
+    <div><strong>BIGBUT V6</strong><span>Open-source AI video workbench</span></div>
+  </div>
+  <div class="card">
+    <div class="pill">商务合作 · Commercial licensing</div>
+    <h1>开源使用，或商业授权</h1>
+    <p class="sub">
+      BIGBUT V6 是 AGPL-3.0 开源项目。遵守 AGPL 即可用于商业场景；
+      如果需要闭源集成、私有修改不公开源码、付费托管、企业支持或 SLA，
+      可以购买商业授权。
+    </p>
+    <div class="grid">
+      <div>
+        <div class="emailbox">
+          <div class="k">Commercial contact / 商务邮箱</div>
+          <a class="email" href="mailto:45606017@qq.com?subject=BIGBUT%20V6%20Commercial%20License%20Inquiry">45606017@qq.com</a>
+          <div><button class="btn" type="button" onclick="copyEmail()">复制邮箱</button></div>
+        </div>
+        <h2>邮件请说明</h2>
+        <ul>
+          <li>公司/团队名称与使用场景；</li>
+          <li>是否用于内部生产、SaaS、客户交付或转售；</li>
+          <li>预计部署规模和是否需要技术支持；</li>
+          <li>是否需要商标使用、私有部署或 SLA。</li>
+        </ul>
+        <h2>授权范围参考</h2>
+        <ul>
+          <li>个人学习、研究、非商业实验：按 AGPL 免费使用；</li>
+          <li>遵守 AGPL 的商业使用：可直接使用，需履行源码提供义务；</li>
+          <li>闭源集成、私有修改、付费托管、企业支持/SLA：购买商业授权；</li>
+          <li>漏洞报告请走 GitHub Security Advisory，不要发到这个商务邮箱。</li>
+        </ul>
+      </div>
+      <div class="qr">
+        <img src="email-qr.png" alt="商务邮箱二维码">
+        <p>扫码打开邮件<br>主题已预填 Commercial License Inquiry</p>
+      </div>
+    </div>
+    <div class="note">
+      当前许可：GNU Affero General Public License v3.0 only（AGPL-3.0-only）。详见
+      <a href="../LICENSE">LICENSE</a>、
+      <a href="../COMMERCIAL.md">COMMERCIAL.md</a>。
+      本页面只是商务联系说明，不构成授权；以双方签署的书面商业许可为准。
+    </div>
+  </div>
+</main>
+<script>
+function copyEmail() {
+  const email = "45606017@qq.com";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(() => {
+      const b = document.querySelector(".btn");
+      if (b) { const t = b.textContent; b.textContent = "已复制"; setTimeout(() => b.textContent = t, 1200); }
+    }).catch(() => {});
+  } else {
+    window.location.href = "mailto:" + email;
+  }
+}
+</script>
+</body>
+</html>

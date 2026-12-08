@@ -1,0 +1,512 @@
+{
+  "version": "v6-content-profile-1",
+  "content_types": {
+    "series": {
+      "label": "连续剧/短剧",
+      "description": "多集连续剧：每集独立成包，共享系列 bible 与跨集连续性。",
+      "defaults": {
+        "episode_count": 3,
+        "duration_sec": 75,
+        "aspect": "9:16",
+        "platform": "douyin",
+        "audience": "短剧/连续剧观众",
+        "language": "zh-CN",
+        "dialogue_policy": "dialogue",
+        "audio_policy": "dialogue_tts",
+        "subtitle_policy": "platform",
+        "asset_requirements": [
+          "character",
+          "scene",
+          "prop",
+          "voice",
+          "series_bible"
+        ],
+        "shot_count_hint": 12,
+        "hook_policy": "cold_open_3s",
+        "cta": "",
+        "brand_assets": {},
+        "reference_cases": [
+          "竖屏真人短剧：3 秒钩子 + 每集反转 + 片尾悬念",
+          "横屏连续剧：人物弧光 + 跨集伏笔回收"
+        ],
+        "notes": "每集独立成包，共享 series bible 与跨集连续性锁；片尾留下一集钩子。",
+        "series_id": "series_001",
+        "series_bible": {
+          "logline": "",
+          "characters": [],
+          "world_rules": [],
+          "visual_rules": [],
+          "continuity_keys": [
+            "character_costume",
+            "prop_state",
+            "location",
+            "timeline"
+          ]
+        },
+        "continuity_policy": {
+          "scope": "cross_episode",
+          "lock_characters": true,
+          "lock_props": true,
+          "lock_style": true,
+          "carry_end_state": true
+        }
+      }
+    },
+    "ad": {
+      "label": "广告",
+      "description": "15/30/60 秒广告：产品 hero、卖点/证据/CTA、品牌资产、少对白或强 VO。",
+      "defaults": {
+        "episode_count": 1,
+        "duration_sec": 30,
+        "aspect": "9:16",
+        "platform": "douyin",
+        "audience": "目标消费者",
+        "language": "zh-CN",
+        "dialogue_policy": "vo_or_none",
+        "audio_policy": "music_vo",
+        "subtitle_policy": "burn-in",
+        "asset_requirements": [
+          "product",
+          "brand_logo",
+          "brand_asset",
+          "voiceover",
+          "music",
+          "cta_card"
+        ],
+        "shot_count_hint": 6,
+        "hook_policy": "product_hero_first_3s",
+        "cta": "立即购买",
+        "brand_assets": {
+          "logo": "",
+          "product_shots": [],
+          "brand_colors": [],
+          "brand_font": "",
+          "guidelines": ""
+        },
+        "reference_cases": [
+          "15/30/60 秒信息流硬广：产品 hero + 3 个卖点 + 证据 + CTA",
+          "真人/3D 产品 TVC：强 VO、少对白"
+        ],
+        "notes": "前 3 秒产品 hero；卖点-证据-CTA 三段式；对白默认 vo_or_none，优先强 VO。",
+        "product_hero": true,
+        "duration_options": [
+          15,
+          30,
+          60
+        ],
+        "selling_points": [],
+        "evidence": [],
+        "vo_policy": "strong_vo_or_none"
+      }
+    },
+    "promo": {
+      "label": "宣传片/品牌片",
+      "description": "30-90 秒宣传片：蒙太奇、VO/音乐驱动、logo end card。",
+      "defaults": {
+        "episode_count": 1,
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "platform": "bilibili",
+        "audience": "品牌受众",
+        "language": "zh-CN",
+        "dialogue_policy": "vo_or_none",
+        "audio_policy": "music_vo",
+        "subtitle_policy": "none",
+        "asset_requirements": [
+          "brand_logo",
+          "brand_asset",
+          "montage_footage",
+          "music",
+          "voiceover",
+          "logo_end_card"
+        ],
+        "shot_count_hint": 12,
+        "hook_policy": "brand_hook",
+        "cta": "",
+        "brand_assets": {
+          "logo": "",
+          "brand_colors": [],
+          "brand_font": "",
+          "guidelines": ""
+        },
+        "reference_cases": [
+          "30-90 秒品牌形象片：蒙太奇 + 音乐驱动 + VO + logo end card",
+          "产品发布 PV：节奏剪辑 + 字幕点题 + 结尾 logo"
+        ],
+        "notes": "以音乐/蒙太奇节奏为主，VO 只点题；结尾必须有 logo end card。",
+        "logo_end_card": true,
+        "montage": true,
+        "vo_driven": true,
+        "music_driven": true
+      }
+    },
+    "animation": {
+      "label": "动画内容",
+      "description": "动画内容：角色模型表/表情表/口型、背景风格、帧率/线条/材质、动画风格 token。",
+      "defaults": {
+        "episode_count": 1,
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "platform": "bilibili",
+        "audience": "动画观众",
+        "language": "zh-CN",
+        "dialogue_policy": "dialogue",
+        "audio_policy": "dialogue_tts",
+        "subtitle_policy": "sidecar",
+        "asset_requirements": [
+          "character_model_sheet",
+          "expression_sheet",
+          "background",
+          "prop",
+          "voice",
+          "lip_sync"
+        ],
+        "shot_count_hint": 10,
+        "hook_policy": "story_hook",
+        "cta": "",
+        "brand_assets": {},
+        "reference_cases": [
+          "3D 国漫：角色模型表 + 表情表 + 口型 + PBR 材质",
+          "2D/日式动画：角色设定表 + 表情表 + 口型 + 赛璐璐线条"
+        ],
+        "notes": "先锁角色模型表/表情表/口型，再锁背景风格、帧率、线条与材质；动画风格 token 写进每个镜头提示词。",
+        "character_model_sheet": true,
+        "expression_sheet": true,
+        "lip_sync": true,
+        "background_style": "按 style_family 锁定的统一背景风格",
+        "frame_rate": 24,
+        "line_style": "统一描边/线条粗细",
+        "material_style": "统一材质与光照",
+        "animation_style_token": ""
+      }
+    }
+  },
+  "style_families": {
+    "realistic": {
+      "label": "真人",
+      "style_tokens": [
+        "实拍质感",
+        "自然光",
+        "真实皮肤纹理",
+        "35mm 胶片颗粒",
+        "电影级景深"
+      ],
+      "negative_tokens": [
+        "卡通化",
+        "CG 感",
+        "塑料皮肤",
+        "过度磨皮"
+      ],
+      "background_style": "实景/写实场景，统一自然光",
+      "line_style": "无描边",
+      "material_style": "真实材质与自然光",
+      "frame_rate": 24,
+      "animation_style_token": ""
+    },
+    "3d": {
+      "label": "3D 国漫/3D 动画",
+      "style_tokens": [
+        "3D 国漫",
+        "PBR 材质",
+        "次表面散射",
+        "电影级景深",
+        "统一角色模型"
+      ],
+      "negative_tokens": [
+        "2D 平涂",
+        "真人实拍",
+        "低模",
+        "穿模"
+      ],
+      "background_style": "3D 场景，统一比例与光照",
+      "line_style": "无手绘描边，轮廓由模型/材质区分",
+      "material_style": "PBR 材质，次表面散射，统一 HDRI",
+      "frame_rate": 24,
+      "animation_style_token": "3d_guoman_pbr_cinematic"
+    },
+    "2d": {
+      "label": "2D 动画",
+      "style_tokens": [
+        "2D 动画",
+        "赛璐璐",
+        "清晰描边",
+        "平涂色块",
+        "有限动画"
+      ],
+      "negative_tokens": [
+        "3D 渲染",
+        "真人实拍",
+        "厚涂写实",
+        "线条抖动"
+      ],
+      "background_style": "2D 手绘背景，统一透视与色板",
+      "line_style": "清晰等宽描边",
+      "material_style": "赛璐璐平涂 + 简单高光",
+      "frame_rate": 24,
+      "animation_style_token": "2d_cel_shaded_clean_line"
+    },
+    "anime": {
+      "label": "日式动画",
+      "style_tokens": [
+        "日式动画",
+        "新海诚式光影",
+        "赛璐璐人物",
+        "厚涂背景",
+        "夸张表情"
+      ],
+      "negative_tokens": [
+        "3D 写实",
+        "欧美卡通",
+        "真人实拍",
+        "线条抖动"
+      ],
+      "background_style": "日式厚涂背景，统一色温与光斑",
+      "line_style": "细描边，人物线条统一",
+      "material_style": "赛璐璐人物 + 厚涂背景",
+      "frame_rate": 24,
+      "animation_style_token": "anime_jp_cel_shaded_rich_background"
+    },
+    "motion_graphics": {
+      "label": "动态图形/字卡",
+      "style_tokens": [
+        "动态图形",
+        "MG 动画",
+        "几何色块",
+        "字卡",
+        "信息图表",
+        "节奏转场"
+      ],
+      "negative_tokens": [
+        "真人实拍",
+        "复杂角色表演",
+        "写实材质",
+        "镜头抖动"
+      ],
+      "background_style": "纯色/渐变几何背景，统一网格",
+      "line_style": "几何描边/无描边",
+      "material_style": "扁平色块 + 简洁阴影",
+      "frame_rate": 30,
+      "animation_style_token": "motion_graphics_flat_geometric_kinetic_type"
+    }
+  },
+  "profiles": {
+    "series": {
+      "realistic": {
+        "duration_sec": 75,
+        "aspect": "9:16",
+        "shot_count_hint": 12,
+        "reference_cases": [
+          "《隐秘的角落》式冷峻写实短剧",
+          "抖音竖屏 1-3 分钟真人连续剧"
+        ],
+        "notes": "真人写实：锁演员脸/服装/场景光位；每集 3 秒钩子 + 片尾悬念。"
+      },
+      "3d": {
+        "duration_sec": 75,
+        "aspect": "9:16",
+        "shot_count_hint": 12,
+        "reference_cases": [
+          "《斗罗大陆》式 3D 国漫连续剧",
+          "3D 国漫竖屏短剧"
+        ],
+        "notes": "3D 国漫：锁角色模型/材质/毛发；跨集保持模型与光照一致。"
+      },
+      "2d": {
+        "duration_sec": 75,
+        "aspect": "16:9",
+        "shot_count_hint": 12,
+        "reference_cases": [
+          "《刺客伍六七》式 2D 系列动画",
+          "2D 横屏连续剧"
+        ],
+        "notes": "2D：锁角色设定表/描边/色板；背景按场景复用。"
+      },
+      "anime": {
+        "duration_sec": 75,
+        "aspect": "16:9",
+        "shot_count_hint": 12,
+        "reference_cases": [
+          "日式 TV 动画连续剧",
+          "日式动画 PV 连载"
+        ],
+        "notes": "日式动画：锁人物线条/赛璐璐色板/厚涂背景；跨集保持画风。"
+      },
+      "motion_graphics": {
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "shot_count_hint": 10,
+        "reference_cases": [
+          "信息型连载科普动画",
+          "MG 字卡系列短剧"
+        ],
+        "notes": "MG：锁字体/色板/网格；用字卡和图表推进信息。"
+      }
+    },
+    "ad": {
+      "realistic": {
+        "duration_sec": 30,
+        "aspect": "9:16",
+        "shot_count_hint": 6,
+        "reference_cases": [
+          "真人产品 TVC（15/30/60 秒）",
+          "真人信息流硬广"
+        ],
+        "notes": "真人广告：产品 hero + 卖点/证据/CTA；少对白，强 VO。"
+      },
+      "3d": {
+        "duration_sec": 30,
+        "aspect": "16:9",
+        "shot_count_hint": 6,
+        "reference_cases": [
+          "3D 产品渲染广告",
+          "3D 国漫风产品 TVC"
+        ],
+        "notes": "3D 广告：产品 hero 用高精度模型与 PBR 材质；卖点用 3D 字卡。"
+      },
+      "2d": {
+        "duration_sec": 30,
+        "aspect": "16:9",
+        "shot_count_hint": 6,
+        "reference_cases": [
+          "2D 扁平产品广告",
+          "2D 动画信息流广告"
+        ],
+        "notes": "2D 广告：产品 hero 用扁平插画/赛璐璐；卖点用动态字卡。"
+      },
+      "anime": {
+        "duration_sec": 30,
+        "aspect": "16:9",
+        "shot_count_hint": 6,
+        "reference_cases": [
+          "日式动画风格品牌广告",
+          "二次元角色带货广告"
+        ],
+        "notes": "日式动画广告：角色与产品同框；强 VO + 字幕卖点。"
+      },
+      "motion_graphics": {
+        "duration_sec": 30,
+        "aspect": "16:9",
+        "shot_count_hint": 8,
+        "reference_cases": [
+          "MG 信息流广告",
+          "字卡卖点广告"
+        ],
+        "notes": "MG 广告：产品图 + 几何字卡 + 节奏转场；CTA 结尾大字。"
+      }
+    },
+    "promo": {
+      "realistic": {
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "shot_count_hint": 12,
+        "reference_cases": [
+          "真人品牌形象片",
+          "实拍产品发布 PV"
+        ],
+        "notes": "真人宣传片：蒙太奇 + 音乐驱动 + VO 点题；logo end card。"
+      },
+      "3d": {
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "shot_count_hint": 12,
+        "reference_cases": [
+          "3D 品牌宣传片",
+          "3D 产品发布 PV"
+        ],
+        "notes": "3D 宣传片：产品/品牌资产 3D 化；音乐驱动 + logo end card。"
+      },
+      "2d": {
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "shot_count_hint": 12,
+        "reference_cases": [
+          "2D 品牌动画宣传片",
+          "2D 扁平品牌 PV"
+        ],
+        "notes": "2D 宣传片：插画蒙太奇 + 音乐节奏；logo end card。"
+      },
+      "anime": {
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "shot_count_hint": 12,
+        "reference_cases": [
+          "日式动画品牌 PV",
+          "二次元品牌宣传片"
+        ],
+        "notes": "日式动画 PV：角色蒙太奇 + 音乐驱动；logo end card。"
+      },
+      "motion_graphics": {
+        "duration_sec": 45,
+        "aspect": "16:9",
+        "shot_count_hint": 10,
+        "reference_cases": [
+          "MG 品牌宣传片",
+          "动态图形品牌 PV"
+        ],
+        "notes": "MG 宣传片：动态图形蒙太奇 + 音乐驱动；logo end card。"
+      }
+    },
+    "animation": {
+      "3d": {
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "shot_count_hint": 10,
+        "reference_cases": [
+          "3D 国漫番剧",
+          "3D 动画短片"
+        ],
+        "notes": "3D 动画：角色模型表/表情表/口型；PBR 材质与统一光照。",
+        "animation_style_token": "3d_guoman_pbr_cinematic",
+        "background_style": "3D 场景，统一比例与光照",
+        "line_style": "无手绘描边，轮廓由模型/材质区分",
+        "material_style": "PBR 材质，次表面散射，统一 HDRI",
+        "frame_rate": 24
+      },
+      "2d": {
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "shot_count_hint": 10,
+        "reference_cases": [
+          "2D 系列动画",
+          "2D 动画短片"
+        ],
+        "notes": "2D 动画：角色设定表/表情表/口型；赛璐璐描边与平涂。",
+        "animation_style_token": "2d_cel_shaded_clean_line",
+        "background_style": "2D 手绘背景，统一透视与色板",
+        "line_style": "清晰等宽描边",
+        "material_style": "赛璐璐平涂 + 简单高光",
+        "frame_rate": 24
+      },
+      "anime": {
+        "duration_sec": 60,
+        "aspect": "16:9",
+        "shot_count_hint": 10,
+        "reference_cases": [
+          "日式 TV 动画",
+          "日式动画短片"
+        ],
+        "notes": "日式动画：角色设定表/表情表/口型；赛璐璐人物 + 厚涂背景。",
+        "animation_style_token": "anime_jp_cel_shaded_rich_background",
+        "background_style": "日式厚涂背景，统一色温与光斑",
+        "line_style": "细描边，人物线条统一",
+        "material_style": "赛璐璐人物 + 厚涂背景",
+        "frame_rate": 24
+      },
+      "motion_graphics": {
+        "duration_sec": 30,
+        "aspect": "16:9",
+        "shot_count_hint": 12,
+        "reference_cases": [
+          "MG 动画短片",
+          "动态图形科普动画"
+        ],
+        "notes": "MG 动画：角色/图标资产 + 字卡节奏；口型与表情按需简化。",
+        "animation_style_token": "motion_graphics_flat_geometric_kinetic_type",
+        "background_style": "纯色/渐变几何背景，统一网格",
+        "line_style": "几何描边/无描边",
+        "material_style": "扁平色块 + 简洁阴影",
+        "frame_rate": 30
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "active_backend": "comfyui",
+  "comfyui_url": "http://127.0.0.1:8188",
+  "comfyui_checkpoint": "",
+  "comfyui_steps": 8,
+  "comfyui_cfg": 1.0,
+  "comfyui_workflow_path": "",
+  "comfyui_output_dir": "",
+  "user_id": "default",
+  "base_url": "",
+  "api_key": "",
+  "model": "",
+  "output_dir": ""
+}

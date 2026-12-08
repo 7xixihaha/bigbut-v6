@@ -1,0 +1,46 @@
+# runtime data and generated media
+data/
+work/
+output/
+logs/
+subplatforms/comfyui/input/
+subplatforms/comfyui/output/
+
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+config/*.json
+!config/*.example.json
+config/api/templates/*.json
+!config/api/templates/*.example.json
+config/fonts/*.json
+!config/fonts/*.example.json
+src/config/
+src/vendor/legacy/config/
+
+# databases and caches
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

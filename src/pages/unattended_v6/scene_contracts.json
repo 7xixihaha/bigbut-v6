@@ -1,0 +1,113 @@
+{
+  "version": "v6-scene-contract-1",
+  "contracts": {
+    "SC01": {
+      "version": "v6-scene-contract-1",
+      "scene_id": "SC01",
+      "name": "修伞店室内",
+      "interior_exterior": "interior",
+      "layout": {
+        "workbench": "画面左侧靠墙，木质工作台，台面散放伞骨、线轴与台灯",
+        "umbrella_wall": "画面左后方整面挂伞墙，挂满修好的油纸伞与布伞",
+        "door": "画面右后方木门，通向雨街，门楣挂铜铃",
+        "window": "画面右侧小窗，玻璃有雨痕，可见街灯微光",
+        "light": "画面左上方暖黄吊灯，桌面局部暖光，窗外冷蓝雨夜"
+      },
+      "axis_line": "工作台（左）与门口（右后）之间的人物视线轴；机位保持在店内左侧",
+      "camera_side": "inside_left",
+      "character_positions": [
+        {
+          "name": "陈默",
+          "position": "工作台后，画面左"
+        },
+        {
+          "name": "顾客",
+          "position": "门口内侧，画面右后"
+        }
+      ],
+      "prop_positions": [
+        {
+          "name": "油纸伞",
+          "position": "工作台台面，画面左"
+        },
+        {
+          "name": "铜铃",
+          "position": "门楣，画面右后上方"
+        }
+      ],
+      "light_sources": [
+        "暖黄吊灯：画面左上方",
+        "台灯：工作台局部暖光",
+        "窗外街灯：画面右侧冷光"
+      ],
+      "time_weather": {
+        "time": "夜",
+        "weather": "雨",
+        "ground": "门槛与地面有雨水反光"
+      },
+      "scene_ref": "assets/scenes/SC01_xiu_san_shop_interior.png",
+      "rules": [
+        "工作台始终在画面左",
+        "挂伞墙在左后景，不挪到右",
+        "门始终在画面右后方",
+        "保持暖黄室内光与窗外冷蓝雨夜的对比",
+        "不新增未写明的顾客、伞或道具"
+      ],
+      "axis_critical": true
+    },
+    "SC02": {
+      "version": "v6-scene-contract-1",
+      "scene_id": "SC02",
+      "name": "雨街外景",
+      "interior_exterior": "exterior",
+      "layout": {
+        "workbench": "无（外景，工作台留在店内）",
+        "umbrella_wall": "无（外景，挂伞墙留在店内）",
+        "door": "画面右侧修伞店木门，门内透出暖黄光",
+        "window": "门左侧橱窗，透出店内暖光",
+        "light": "街灯暖白，门内暖黄，地面积水反光"
+      },
+      "axis_line": "店门（右）与街道纵深（左）之间的行走轴；机位保持在街道左侧，门始终在画面右",
+      "camera_side": "outside_left",
+      "character_positions": [
+        {
+          "name": "陈默",
+          "position": "店门口，画面右"
+        },
+        {
+          "name": "顾客",
+          "position": "街心偏左，画面左"
+        }
+      ],
+      "prop_positions": [
+        {
+          "name": "油纸伞",
+          "position": "陈默手中，画面右"
+        },
+        {
+          "name": "积水",
+          "position": "街道前景，画面下方"
+        }
+      ],
+      "light_sources": [
+        "街灯：画面左上方暖白",
+        "店门内暖光：画面右",
+        "积水反光：画面下方"
+      ],
+      "time_weather": {
+        "time": "夜",
+        "weather": "雨",
+        "ground": "街道积水，雨点打在水面"
+      },
+      "scene_ref": "assets/scenes/SC02_rain_street_exterior.png",
+      "rules": [
+        "门始终在画面右",
+        "街灯在画面左上方",
+        "地面积水连续，雨势一致",
+        "机位保持在街道左侧，不越过门轴",
+        "不新增未写明的行人或车辆"
+      ],
+      "axis_critical": true
+    }
+  }
+}

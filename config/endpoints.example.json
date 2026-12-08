@@ -1,0 +1,6 @@
+{
+  "compute_host": "",
+  "web_base": "http://127.0.0.1:8504",
+  "domain": "http://127.0.0.1:8504",
+  "overrides": {}
+}

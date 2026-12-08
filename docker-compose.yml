@@ -1,0 +1,25 @@
+services:
+  v6:
+    build: .
+    image: bigbut-v6:0.1.0
+    container_name: bigbut-v6
+    env_file:
+      - .env
+    environment:
+      BB_HOST: 0.0.0.0
+      BB_PORT: "8504"
+      BB_V6_ROOT: /app
+      BB_DATA_ROOT: /app/data
+      BB_WORK_ROOT: /app/work
+    ports:
+      # Keep it on loopback and publish through a reverse proxy with TLS.
+      - "127.0.0.1:8504:8504"
+    volumes:
+      - ./data:/app/data
+      - ./work:/app/work
+      - ./output:/app/output
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
