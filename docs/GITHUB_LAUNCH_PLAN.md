@@ -8,7 +8,7 @@
 - 可见性：**Public**
 - 许可证：**AGPL-3.0-only + 商业授权**（AGPL 开源；遵守 AGPL 可商用；闭源/私有/SLA 可购买商业授权）
 - 对外表述：**Open Source（AGPL-3.0）**；商业授权作为闭源/企业方案的替代
-- 组织建议：新建 GitHub Organization，例如 `bigbut-ai`；仓库放在组织下，不放在个人账号长期维护
+- 组织建议：新建 GitHub Organization，当前首发使用个人账号 `7xixihaha/bigbut-v6`；后续可迁移到组织
 - BOT、API、企业控制面、支付/授权/租户功能本次**不发布**，继续私有
 
 ## 2. 仓库信息（可直接复制）

@@ -44,7 +44,7 @@ library and a bring-your-own-backend adapter layer.
 ### 2. Run locally
 
 ```bash
-git clone https://github.com/<org>/bigbut-v6.git bigbut-v6
+git clone https://github.com/7xixihaha/bigbut-v6.git bigbut-v6
 cd bigbut-v6
 
 python3.11 -m venv .venv
