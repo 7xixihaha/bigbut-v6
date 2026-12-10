@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BIGBUT V6 · 商务合作 / Commercial License</title>
+<title>BIGBUT V6 · 商务合作 / 社区交流</title>
 <style>
   :root {
     --ink:#0b1b33;
@@ -55,11 +55,18 @@
     color:var(--muted); font-size:12px; line-height:1.75; }
   .pill { display:inline-block; border:1px solid var(--line); border-radius:999px;
     color:var(--muted); font-size:11.5px; padding:4px 10px; margin-bottom:16px; }
+  .community { margin-top:22px; }
+  .community-grid { display:grid; grid-template-columns:1fr 260px; gap:30px;
+    align-items:center; }
+  .groupnum { font-size:30px; font-weight:800; color:var(--ink);
+    letter-spacing:.06em; line-height:1.2; }
+  .groupname { color:var(--muted); font-size:13px; margin-top:5px; }
+  .community .qr img { max-width:260px; border-radius:18px; padding:10px; }
   a { color:var(--accent); }
   @media (max-width:680px) {
     main { padding-top:28px; }
     .card { padding:24px 20px; border-radius:16px; }
-    .grid { grid-template-columns:1fr; }
+    .grid, .community-grid { grid-template-columns:1fr; }
     .qr { order:-1; }
     h1 { font-size:25px; }
   }
@@ -84,7 +91,7 @@
         <div class="emailbox">
           <div class="k">Commercial contact / 商务邮箱</div>
           <a class="email" href="mailto:45606017@qq.com?subject=BIGBUT%20V6%20Commercial%20License%20Inquiry">45606017@qq.com</a>
-          <div><button class="btn" type="button" onclick="copyEmail()">复制邮箱</button></div>
+          <div><button class="btn" id="copyEmailBtn" type="button" onclick="copyEmail()">复制邮箱</button></div>
         </div>
         <h2>邮件请说明</h2>
         <ul>
@@ -113,18 +120,56 @@
       本页面只是商务联系说明，不构成授权；以双方签署的书面商业许可为准。
     </div>
   </div>
+
+  <div class="card community">
+    <div class="pill">社区交流 · Community</div>
+    <div class="community-grid">
+      <div>
+        <h1>加入 BIGBUT V6 交流群</h1>
+        <p class="sub">
+          部署、模型、ComfyUI / tela 接入与使用经验交流。
+          群号可以直接在 QQ 里搜索，也可以扫二维码加入。
+        </p>
+        <div class="emailbox">
+          <div class="k">QQ 群 / QQ Group</div>
+          <div class="groupnum">533853119</div>
+          <div class="groupname">bigbut-v6交流#2</div>
+          <div><button class="btn" id="copyGroupBtn" type="button" onclick="copyGroup()">复制群号</button></div>
+        </div>
+        <p class="note" style="border:0;margin:0;padding:0;">
+          二维码仅用于加入本群。群内交流部署、模型接入与使用问题；
+          商务授权仍请走上方邮箱。
+        </p>
+      </div>
+      <div class="qr">
+        <img src="qq-group-qr.png" alt="BIGBUT V6 QQ 群二维码">
+        <p>QQ 扫码加入<br>bigbut-v6交流#2</p>
+      </div>
+    </div>
+  </div>
 </main>
 <script>
-function copyEmail() {
-  const email = "45606017@qq.com";
+function copyText(text, btn, fallbackUrl) {
+  const done = () => {
+    if (!btn) return;
+    const t = btn.textContent;
+    btn.textContent = "已复制";
+    setTimeout(() => { btn.textContent = t; }, 1200);
+  };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(email).then(() => {
-      const b = document.querySelector(".btn");
-      if (b) { const t = b.textContent; b.textContent = "已复制"; setTimeout(() => b.textContent = t, 1200); }
-    }).catch(() => {});
+    navigator.clipboard.writeText(text).then(done).catch(() => {});
+  } else if (fallbackUrl) {
+    window.location.href = fallbackUrl;
   } else {
-    window.location.href = "mailto:" + email;
+    window.prompt("复制群号", text);
   }
+}
+function copyEmail() {
+  copyText("45606017@qq.com", document.querySelector("#copyEmailBtn"),
+           "mailto:45606017@qq.com");
+}
+function copyGroup() {
+  copyText("533853119", document.querySelector("#copyGroupBtn"));
 }
 </script>
 </body>

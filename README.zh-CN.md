@@ -221,7 +221,16 @@ Compose 默认绑定 `127.0.0.1:8504`。公网部署请在前面加 Nginx / Cadd
 
 ---
 
-## 九、许可证与商业授权
+## 九、社区交流
+
+QQ 群：**bigbut-v6交流#2（533853119）**
+
+<img src="contact/qq-group-card.png" width="320" alt="BIGBUT V6 QQ 群二维码">
+
+扫码加入，交流部署、模型接入、ComfyUI / tela 使用经验。  
+商务授权仍请走下方邮箱，不在群里处理合同或付款。
+
+## 十、许可证与商业授权
 
 本项目采用 **GNU Affero General Public License v3.0 only（AGPL-3.0-only）**。
 
@@ -241,7 +250,7 @@ AGPL 不要求每个商用用户都联系维护者；商业授权是给无法接
 
 ---
 
-## 十、参与贡献
+## 十一、参与贡献
 
 欢迎 Issue 和 Pull Request。
 
@@ -254,7 +263,7 @@ AGPL 不要求每个商用用户都联系维护者；商业授权是给无法接
 
 ---
 
-## 十一、当前状态
+## 十二、当前状态
 
 `v0.1.0` 是开发者预览版：
 
@@ -265,7 +274,7 @@ AGPL 不要求每个商用用户都联系维护者；商业授权是给无法接
 
 ---
 
-## 十二、链接
+## 十三、链接
 
 - GitHub：<https://github.com/7xixihaha/bigbut-v6>
 - 英文 README：[README.md](README.md)

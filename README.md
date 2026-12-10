@@ -131,6 +131,16 @@ request is merged. By contributing you agree that your contribution is licensed
 under AGPL-3.0 and that the maintainer may also license it under the project's
 commercial license.
 
+## Community
+
+QQ group: **bigbut-v6交流#2 — 533853119**
+
+<img src="contact/qq-group-card.png" width="320" alt="BIGBUT V6 QQ group QR code">
+
+Scan with QQ to join. The group is for deployment, model integration, ComfyUI /
+tela usage and general project discussion. Commercial licensing stays on the
+email above; please do not post contracts or payment details in the group.
+
 ## License
 
 Copyright (C) 2026 BIGBUT V6 contributors.
