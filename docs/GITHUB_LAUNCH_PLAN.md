@@ -39,7 +39,7 @@ creative-tools
 - [ ] 确认仓库名和 Public/Private
 - [ ] 确认许可证为 AGPL-3.0-only
 - [ ] 确认 README/Description 使用“Open Source / AGPL-3.0”
-- [ ] 确认 `COMMERCIAL.md` / `contact/index.html` 的商用联系方式可用（当前：45606017@qq.com）
+- [ ] 确认 `COMMERCIAL.md` / `contact/index.html` 的商用联系方式可用（当前：45606017@qq.com；备用：bigbut-7xxhh@outlook.com）
 - [ ] 确认 `.env`、`data/`、`output/`、`work/`、数据库、生成配置未进入 Git
 - [ ] 确认没有真实 API Key、微信 Secret、SSO Secret、客户数据
 - [ ] 确认 README 的 clone 地址已替换为实际仓库地址

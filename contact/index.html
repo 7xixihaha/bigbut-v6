@@ -41,6 +41,8 @@
   .email { font-size:21px; font-weight:750; text-decoration:none; color:var(--accent);
     word-break:break-all; }
   .email:hover { color:var(--accent-dark); }
+  .email.alt { display:block; margin-top:7px; font-size:15px; font-weight:600; }
+  .email-actions { display:flex; gap:8px; flex-wrap:wrap; }
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px;
     margin-top:12px; background:var(--accent); color:#fff; border:0; border-radius:10px;
     padding:11px 18px; font-size:14px; font-weight:650; cursor:pointer; }
@@ -91,7 +93,11 @@
         <div class="emailbox">
           <div class="k">Commercial contact / 商务邮箱</div>
           <a class="email" href="mailto:45606017@qq.com?subject=BIGBUT%20V6%20Commercial%20License%20Inquiry">45606017@qq.com</a>
-          <div><button class="btn" id="copyEmailBtn" type="button" onclick="copyEmail()">复制邮箱</button></div>
+          <a class="email alt" href="mailto:bigbut-7xxhh@outlook.com?subject=BIGBUT%20V6%20Commercial%20License%20Inquiry">bigbut-7xxhh@outlook.com</a>
+          <div class="email-actions">
+            <button class="btn" id="copyEmailBtn" type="button" onclick="copyEmail()">复制主邮箱</button>
+            <button class="btn" id="copyEmailAltBtn" type="button" onclick="copyEmailAlt()">复制备用邮箱</button>
+          </div>
         </div>
         <h2>邮件请说明</h2>
         <ul>
@@ -105,12 +111,12 @@
           <li>个人学习、研究、非商业实验：按 AGPL 免费使用；</li>
           <li>遵守 AGPL 的商业使用：可直接使用，需履行源码提供义务；</li>
           <li>闭源集成、私有修改、付费托管、企业支持/SLA：购买商业授权；</li>
-          <li>漏洞报告请走 GitHub Security Advisory，不要发到这个商务邮箱。</li>
+          <li>漏洞报告请走 GitHub Security Advisory，不要发到商务邮箱。</li>
         </ul>
       </div>
       <div class="qr">
-        <img src="email-qr.png" alt="商务邮箱二维码">
-        <p>扫码打开邮件<br>主题已预填 Commercial License Inquiry</p>
+        <img src="email-qr.png" alt="主商务邮箱二维码">
+        <p>扫码打开主邮箱<br>主题已预填 Commercial License Inquiry</p>
       </div>
     </div>
     <div class="note">
@@ -167,6 +173,10 @@ function copyText(text, btn, fallbackUrl) {
 function copyEmail() {
   copyText("45606017@qq.com", document.querySelector("#copyEmailBtn"),
            "mailto:45606017@qq.com");
+}
+function copyEmailAlt() {
+  copyText("bigbut-7xxhh@outlook.com", document.querySelector("#copyEmailAltBtn"),
+           "mailto:bigbut-7xxhh@outlook.com");
 }
 function copyGroup() {
   copyText("533853119", document.querySelector("#copyGroupBtn"));

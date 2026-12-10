@@ -156,7 +156,7 @@ only** (AGPL-3.0-only). See [LICENSE](LICENSE).
   closed-source, private or otherwise AGPL-incompatible use, or enterprise
   support/SLA. See [COMMERCIAL.md](COMMERCIAL.md) or the
   [business contact page](contact/index.html). Commercial email:
-  `45606017@qq.com`.
+  `45606017@qq.com` (primary) or `bigbut-7xxhh@outlook.com` (alternate).
 - AGPL does not require every commercial user to contact the maintainer; a
   commercial license is an alternative for teams that cannot accept AGPL
   obligations.

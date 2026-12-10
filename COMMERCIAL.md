@@ -21,12 +21,13 @@ rights are granted only in a signed written agreement with the licensor.
 Commercial licensing contact:
 
 - Email: **45606017@qq.com**
+- Alternate email: **bigbut-7xxhh@outlook.com**
 - Contact page: [contact/index.html](contact/index.html)
 - GitHub: <https://github.com/7xixihaha>
 
-For price, scope, support, SLA, trademark use or a private channel, use the
-email above. Do not post contracts, payment details or customer data in a public
-issue.
+For price, scope, support, SLA, trademark use or a private channel, use either
+address above. Do not post contracts, payment details or customer data in a
+public issue.
 
 ## What is not included
 

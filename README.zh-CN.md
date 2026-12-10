@@ -241,6 +241,7 @@ QQ 群：**bigbut-v6交流#2（533853119）**
 商业联系：
 
 - 邮箱：**45606017@qq.com**
+- 备用邮箱：**bigbut-7xxhh@outlook.com**
 - 说明页：[contact/index.html](contact/index.html)
 - 详细说明：[COMMERCIAL.md](COMMERCIAL.md)
 
