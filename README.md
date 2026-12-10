@@ -1,5 +1,7 @@
 # BIGBUT V6
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 **开源 AI 视频与视觉生产工作台**  
 An open-source, self-hosted AI video / visual production workbench.
 
