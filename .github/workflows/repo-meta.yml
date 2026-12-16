@@ -1,0 +1,31 @@
+name: repo-meta
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repo-meta.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update description and homepage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > meta.json <<'JSON'
+          {"description":"开源 AI 视频 / AI 短剧 / 视觉生产工作台：七步出片链、节点式可视化画布、ComfyUI 工具台与资产库，可自托管。AGPL-3.0 · 官网 bigbut.us.ci","homepage":"https://bigbut.us.ci"}
+          JSON
+          gh api --method PATCH "repos/${GITHUB_REPOSITORY}" --input meta.json
+      - name: Update topics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > topics.json <<'JSON'
+          {"names":["agpl","ai","ai-video","ai-short-drama","blender","comfyui","nicegui","node-editor","self-hosted","text-to-video","tts","video-generation","vue-flow","workflow-editor","open-source"]}
+          JSON
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/topics" --input topics.json
