@@ -1,0 +1,66 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build source archive
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          PREFIX="bigbut-v6-${TAG#v}"
+          git archive --format=tar.gz --prefix="${PREFIX}/" -o "bigbut-v6-${TAG}-src.tar.gz" "${TAG}"
+          sha256sum "bigbut-v6-${TAG}-src.tar.gz" > "bigbut-v6-${TAG}-src.tar.gz.sha256"
+
+      - name: Build release notes from CHANGELOG
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          python3 - "$VERSION" <<'PY' > release-notes.md
+          import sys
+          version = sys.argv[1]
+          lines = open('CHANGELOG.md', encoding='utf-8').read().splitlines()
+          out = []
+          capture = False
+          for line in lines:
+              if line.startswith('## '):
+                  if capture:
+                      break
+                  if line[3:].strip().startswith('v' + version):
+                      capture = True
+                      continue
+              if capture:
+                  out.append(line)
+          text = '\n'.join(out).strip()
+          print(text if text else 'BIGBUT V6 ' + version)
+          PY
+          cat release-notes.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+            exit 0
+          fi
+          gh release create "$TAG" \
+            --title "BIGBUT V6 $TAG" \
+            --notes-file release-notes.md \
+            "bigbut-v6-${TAG}-src.tar.gz" \
+            "bigbut-v6-${TAG}-src.tar.gz.sha256"
