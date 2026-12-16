@@ -13243,6 +13243,26 @@ def render_v6_page():
                     on_click=lambda: ui.run_javascript(
                         'window.location.href=%s' % json.dumps(_V6_PREFIX + '/tools')),
                     flat=True, props='dense', classes='v6-top-chip')
+                # [canvas-ux] 画布视图入口：带当前项目/集上下文（/canvas?project_id=&episode_no=，
+                # 由画布端预选七步导入弹层）；无项目上下文则裸开画布，由画布选择器选择。
+                _proj0 = state.get('project') or {}
+                _pid0 = str(_proj0.get('id') or '')
+                try:
+                    _ep0 = int(V6ES.current_episode_no(state) or 0)
+                except Exception:
+                    _ep0 = 0
+                _canvas_q = []
+                if _pid0 and _pid0 != 'current':
+                    _canvas_q.append('project_id=' + urllib.parse.quote(_pid0, safe=''))
+                if _ep0 > 0:
+                    _canvas_q.append('episode_no=%d' % _ep0)
+                _canvas_url = (_V6_PREFIX + '/canvas'
+                               + (('?' + '&'.join(_canvas_q)) if _canvas_q else ''))
+                V6LI.icon_button(
+                    '画布视图', 'link',
+                    on_click=lambda _u=_canvas_url: ui.run_javascript(
+                        'window.location.href=%s' % json.dumps(_u)),
+                    flat=True, props='dense', classes='v6-top-chip')
 
         # main
         el['main'] = ui.row().classes('v6-main')

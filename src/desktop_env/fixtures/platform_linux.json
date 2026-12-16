@@ -1,0 +1,27 @@
+{
+  "_comment": "Synthetic snapshot of probe.collect(platform_name='linux') output shape (D1). All values invented; nvidia-smi branch. NOT measured on a real machine.",
+  "os": {
+    "system": "Linux",
+    "release": "6.8.0-generic",
+    "version": "#22-Ubuntu SMP",
+    "machine": "x86_64",
+    "platform": "Linux-6.8.0-generic-x86_64-with-glibc2.39"
+  },
+  "python": {"version": "3.12.0"},
+  "cpu": {"logicalCores": 24},
+  "memory": {"totalGB": 64.0},
+  "disk": {"currentDriveFreeGB": 300.0, "comfyPathFreeGB": null},
+  "gpu": {
+    "vendor": "nvidia",
+    "devices": ["GPU 0: NVIDIA GeForce RTX 3090 (UUID: GPU-synthetic-linux)"],
+    "status": "ok",
+    "reason": null
+  },
+  "comfyDirs": [
+    {"path": "/home/synthetic/ComfyUI", "exists": false},
+    {"path": "/home/synthetic/Documents/ComfyUI", "exists": false},
+    {"path": "/opt/ComfyUI", "exists": false},
+    {"path": "/srv/ComfyUI", "exists": false}
+  ],
+  "comfyCli": "/usr/local/bin/comfyui"
+}

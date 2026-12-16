@@ -174,6 +174,10 @@ def render_tools_home_page(prefix: str = '', brand: str = 'BIGBUT V6',
                     '七步工作台', 'clapperboard',
                     on_click=lambda: _go(prefix, '/'), flat=True,
                     classes='v6t-chip')
+                V6LI.icon_button(
+                    '画布视图', 'workflow',
+                    on_click=lambda: _go(prefix, '/canvas'), flat=True,
+                    classes='v6t-chip')
 
         with ui.element('section').classes('v6t-hero'):
             ui.html('<div class="v6t-kicker">V6 TOOLS</div>')

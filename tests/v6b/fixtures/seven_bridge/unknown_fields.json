@@ -1,0 +1,60 @@
+{
+  "version": "v6",
+  "project": {"id": "v6-unknown", "name": "未知字段测试", "episode_no": 1},
+  "source": {"type": "novel", "raw_text": "原文。"},
+  "story": {"logline": "logline。"},
+  "episodes": [
+    {
+      "no": 1,
+      "title": "第一集",
+      "script": "正文。",
+      "brief": "大纲。",
+      "scenes": [
+        {"no": 1, "location": "山门", "unknown_field": {"a": 1},
+         "characters": "主角", "dialogue": "notalist",
+         "blocking": 123, "props": null}
+      ],
+      "work": {
+        "segments": [
+          {"id": "01", "duration": "abc", "mode": 123,
+           "prompt": "提示词", "dialogue": "",
+           "unknown_seg_key": true,
+           "shots": ["notadict",
+                     {"shot": "1", "size": "中景", "camera": "", "start": "x",
+                      "end": null, "action": "动作", "dialogue": "不写入",
+                      "unknown_shot_key": {"k": 1}}],
+           "refs": {"pictures": [], "audios": [], "first_frame": ""}}
+        ],
+        "shoot_plan": {},
+        "final_video": "",
+        "timeline": {
+          "tracks": [
+            {"id": "V1", "clips": [
+              {"id": "c1", "start": 0, "end": 8, "in": "bad", "out": null,
+               "label": "段01", "meta": {"segment_id": "01"},
+               "unknown_clip_key": 1},
+              "notadict"
+            ]},
+            {"id": "A1", "clips": [{"id": "x"}]}
+          ]
+        }
+      }
+    }
+  ],
+  "assets": {
+    "characters": [
+      {"id": "char_x", "name": "主角", "category": "character",
+       "reference_images": [], "prompt": "立绘提示词",
+       "negative_prompt": "", "status": "approved",
+       "unknown_asset_key": 1}
+    ],
+    "scenes": [],
+    "props": [],
+    "voices": [
+      {"id": 42, "name": "主角", "age": "青年", "identity": "身份",
+       "timbre": {"t": 1}, "speed": 1.0, "accent": null,
+       "personality": "克制", "sample_text": 7, "unknown_voice_key": [1]},
+      "junk"
+    ]
+  }
+}

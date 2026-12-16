@@ -1,0 +1,27 @@
+{
+  "_comment": "Synthetic snapshot of probe.collect(platform_name='darwin') output shape (D1). All values invented; Metal GPU via system_profiler branch. NOT measured on a real machine.",
+  "os": {
+    "system": "Darwin",
+    "release": "23.5.0",
+    "version": "Darwin Kernel Version 23.5.0",
+    "machine": "arm64",
+    "platform": "macOS-14.5-arm64-arm-64bit"
+  },
+  "python": {"version": "3.12.0"},
+  "cpu": {"logicalCores": 10},
+  "memory": {"totalGB": 18.0},
+  "disk": {"currentDriveFreeGB": 90.0, "comfyPathFreeGB": null},
+  "gpu": {
+    "vendor": "apple",
+    "devices": ["Apple M2 Pro [metal: Metal Family: Apple M2 Pro]"],
+    "status": "ok",
+    "reason": null
+  },
+  "comfyDirs": [
+    {"path": "/Users/synthetic/ComfyUI", "exists": false},
+    {"path": "/Users/synthetic/Documents/ComfyUI", "exists": false},
+    {"path": "/Applications/ComfyUI", "exists": false},
+    {"path": "/opt/ComfyUI", "exists": false}
+  ],
+  "comfyCli": "/opt/homebrew/bin/comfyui"
+}

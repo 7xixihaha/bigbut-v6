@@ -674,6 +674,19 @@ if str(os.environ.get('BB_ENABLE_INTEGRATION_API') or '0').strip() == '1':
         print('[v6] integration api skipped: %s' % str(_ia_e)[:200], flush=True)
 
 
+# V6-B visual workflow canvas (open-source preview).
+# Enabled by default; set V6B_CANVAS=0 to disable.
+# The synthetic environment check is read-only and needs no host probing.
+os.environ.setdefault('V6B_DESKTOP_ENV', '1')
+if str(os.environ.get('V6B_CANVAS', '1')).strip() != '0':
+    try:
+        from pages.unattended_v6.canvas import register as _register_canvas
+        _register_canvas(app)
+        print('[v6] canvas registered: /api/canvas/* + /canvas', flush=True)
+    except Exception as _cv_e:
+        print('[v6] canvas skipped: %s' % str(_cv_e)[:200], flush=True)
+
+
 if __name__ in {'__main__', '__mp_main__'}:
     ui.run(
         title='BIGBUT V6',

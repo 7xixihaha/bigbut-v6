@@ -1,0 +1,15 @@
+{
+  "version": "v6",
+  "project": { "id": "v6-api-empty", "name": "空集桥接项目" },
+  "source": {},
+  "story": {},
+  "episodes": [
+    {
+      "no": 1,
+      "title": "第一集",
+      "status": "draft",
+      "work": { "segments": [], "shoot_plan": {}, "final_video": "" }
+    }
+  ],
+  "assets": { "characters": [], "scenes": [], "props": [], "voices": [] }
+}

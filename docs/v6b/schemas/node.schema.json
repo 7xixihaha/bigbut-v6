@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "v6b/canvas/node.schema.json",
+  "title": "V6-B canvas node (P0 contract)",
+  "type": "object",
+  "required": ["id", "type", "position", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^node_[0-9a-f]{12,32}$" },
+    "type": { "type": "string", "enum": ["text", "image", "video", "audio", "asset"] },
+    "position": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": ["title", "params", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "maxLength": 80 },
+        "params": { "type": "object" },
+        "status": {
+          "type": "string",
+          "enum": ["idle", "queued", "running", "succeeded", "failed", "cancelled"]
+        },
+        "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "error": { "type": "string", "maxLength": 500 },
+        "error_code": { "type": "string", "maxLength": 64 },
+        "points": { "type": "integer", "minimum": 0 },
+        "asset_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^asset_[0-9a-f]{8,40}$" },
+          "maxItems": 64
+        },
+        "job_ref": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "inputs": { "$ref": "#/$defs/portList" },
+    "outputs": { "$ref": "#/$defs/portList" }
+  },
+  "$defs": {
+    "portList": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z_][a-z0-9_]{0,31}$" },
+          "kind": {
+            "type": "string",
+            "enum": ["text", "image", "video", "audio", "asset", "any"]
+          },
+          "label": { "type": "string", "maxLength": 40 },
+          "required": { "type": "boolean" },
+          "multi": { "type": "boolean" },
+          "max": { "type": "integer", "minimum": 1, "maximum": 16 }
+        }
+      }
+    },
+    "textParams": {
+      "type": "object",
+      "required": ["prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": { "type": "string", "maxLength": 20000 },
+        "system": { "type": "string", "maxLength": 4000 },
+        "temperature": { "type": "number", "minimum": 0, "maximum": 2 }
+      }
+    },
+    "imageParams": {
+      "type": "object",
+      "required": ["prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": { "type": "string", "maxLength": 4000 },
+        "negative_prompt": { "type": "string", "maxLength": 2000 },
+        "size": { "type": "string", "maxLength": 40 },
+        "seed": { "type": ["integer", "null"], "minimum": 0 },
+        "provider": { "type": "string", "enum": ["zimage", "qwenimage"] },
+        "steps": { "type": ["integer", "null"], "minimum": 1, "maximum": 100 },
+        "cfg": { "type": ["number", "null"], "minimum": 0, "maximum": 30 }
+      }
+    },
+    "videoParams": {
+      "type": "object",
+      "required": ["mode", "prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["T2V", "I2V", "R2V", "FL2V", "DIGITAL_HUMAN", "REPLICA"]
+        },
+        "prompt": { "type": "string", "maxLength": 4000 },
+        "prompt_tail": { "type": "string", "maxLength": 1000 },
+        "duration": { "type": "number", "minimum": 1, "maximum": 20 },
+        "aspect": { "type": "string", "maxLength": 10 },
+        "resolution": { "type": "string", "maxLength": 10 },
+        "seed": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "audioParams": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "maxLength": 5000 },
+        "voice": { "type": "string", "maxLength": 120 },
+        "speed": { "type": "number", "minimum": 0.5, "maximum": 2 },
+        "instruct": { "type": "string", "maxLength": 500 },
+        "voice_desc": { "type": "string", "maxLength": 500 },
+        "seed": { "type": "integer", "minimum": 0 },
+        "engine": { "type": "string", "enum": ["", "cosyvoice", "comfyui_qwen3"] }
+      }
+    },
+    "assetParams": {
+      "type": "object",
+      "required": ["asset_id"],
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^asset_[0-9a-f]{8,40}$" },
+        "note": { "type": "string", "maxLength": 200 }
+      }
+    }
+  }
+}

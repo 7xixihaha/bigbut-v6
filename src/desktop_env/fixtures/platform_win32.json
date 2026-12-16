@@ -1,0 +1,27 @@
+{
+  "_comment": "Synthetic snapshot of probe.collect(platform_name='win32') output shape (D1). All values invented; matches the collector's key structure and value enums. NOT measured on a real machine.",
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.22631",
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.22631-SP0"
+  },
+  "python": {"version": "3.12.0"},
+  "cpu": {"logicalCores": 16},
+  "memory": {"totalGB": 32.0},
+  "disk": {"currentDriveFreeGB": 180.5, "comfyPathFreeGB": null},
+  "gpu": {
+    "vendor": "nvidia",
+    "devices": ["GPU 0: NVIDIA GeForce RTX 4070 (UUID: GPU-synthetic-win)"],
+    "status": "ok",
+    "reason": null
+  },
+  "comfyDirs": [
+    {"path": "C:\\Users\\synthetic\\ComfyUI", "exists": false},
+    {"path": "C:\\Users\\synthetic\\Documents\\ComfyUI", "exists": false},
+    {"path": "C:\\Users\\synthetic\\Desktop\\ComfyUI", "exists": false},
+    {"path": "C:\\ComfyUI", "exists": false}
+  ],
+  "comfyCli": null
+}

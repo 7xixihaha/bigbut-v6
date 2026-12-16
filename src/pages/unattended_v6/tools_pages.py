@@ -690,6 +690,10 @@ def _shell(prefix: str, brand: str, page_user: str, title: str,
                     '七步工作台', 'clapperboard',
                     on_click=lambda: _go(prefix, '/'), flat=True,
                     classes='v6tp-chip')
+                V6LI.icon_button(
+                    '画布视图', 'workflow',
+                    on_click=lambda: _go(prefix, '/canvas'), flat=True,
+                    classes='v6tp-chip')
         with ui.element('div').classes('v6tp-card'):
             with ui.element('div').classes('v6tp-hero'):
                 with ui.element('div').classes('v6tp-hero-icon'):

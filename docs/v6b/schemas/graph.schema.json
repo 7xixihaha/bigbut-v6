@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "v6b/canvas/graph.schema.json",
+  "title": "V6-B canvas graph (P0 contract)",
+  "type": "object",
+  "required": ["id", "project_id", "version", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^graph_[0-9a-f]{12,32}$" },
+    "project_id": { "type": "string", "maxLength": 64 },
+    "episode_no": { "type": "integer", "minimum": 1 },
+    "owner": { "type": "string", "maxLength": 64 },
+    "version": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "maxLength": 120 },
+    "nodes": {
+      "type": "array",
+      "maxItems": 200,
+      "items": { "$ref": "node.schema.json" }
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "source_port", "target", "target_port"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^edge_[0-9a-f]{12,32}$" },
+          "source": { "type": "string", "pattern": "^node_[0-9a-f]{12,32}$" },
+          "source_port": { "type": "string", "pattern": "^[a-z_][a-z0-9_]{0,31}$" },
+          "target": { "type": "string", "pattern": "^node_[0-9a-f]{12,32}$" },
+          "target_port": { "type": "string", "pattern": "^[a-z_][a-z0-9_]{0,31}$" }
+        }
+      }
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "zoom": { "type": "number", "minimum": 0.05, "maximum": 4 }
+      }
+    },
+    "updated_at": { "type": "string", "maxLength": 32 }
+  }
+}

@@ -37,6 +37,8 @@ __pycache__/
 .venv/
 venv/
 dist/
+!canvas/dist/
+!canvas/dist/**
 build/
 
 # editors / OS

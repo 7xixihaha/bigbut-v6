@@ -1,0 +1,40 @@
+{
+  "version": "v6",
+  "project": { "id": "v6-api", "name": "桥接v2测试项目" },
+  "source": { "type": "novel", "filename": "", "raw_text": "开篇原文。", "normalized_text": "" },
+  "story": { "logline": "少年逆命改天。", "bible": {}, "episode_plan": [] },
+  "episodes": [
+    {
+      "no": 1,
+      "title": "第一集",
+      "status": "script_ready",
+      "work": {
+        "segments": [
+          {
+            "id": "01",
+            "mode": "T2V",
+            "prompt": "段一五要素提示词",
+            "duration": 8,
+            "dialogue": "",
+            "refs": { "pictures": [], "audios": [], "first_frame": "" },
+            "video_path": "{V6DIR}/alice/render/seg01.mp4",
+            "status": "pending"
+          },
+          {
+            "id": "02",
+            "mode": "T2V",
+            "prompt": "段二五要素提示词",
+            "duration": 8,
+            "dialogue": "",
+            "refs": { "pictures": [], "audios": [], "first_frame": "" },
+            "video_path": "{V6DIR}/alice/render/seg02.mp4",
+            "status": "pending"
+          }
+        ],
+        "shoot_plan": {},
+        "final_video": "{V6DIR}/alice/render/final.mp4"
+      }
+    }
+  ],
+  "assets": { "characters": [], "scenes": [], "props": [], "voices": [] }
+}

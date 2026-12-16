@@ -1,0 +1,38 @@
+{
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {"ckpt_name": "v1-5-pruned-emaonly.safetensors"}
+  },
+  "7": {
+    "class_type": "LoraLoader",
+    "inputs": {"lora_name": "my_lora_v2.safetensors", "strength_model": 0.8, "strength_clip": 0.8}
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {"text": "a synthetic test prompt", "clip": ["7", 1]}
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {"width": 512, "height": 512, "batch_size": 1}
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {"image": "example.png"}
+  },
+  "12": {
+    "class_type": "LoadVideo",
+    "inputs": {"file": "clip1.mp4"}
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {"seed": 42, "steps": 20, "cfg": 7.0, "sampler_name": "euler", "scheduler": "normal", "denoise": 1.0, "model": ["7", 0], "positive": ["6", 0], "negative": ["6", 0], "latent_image": ["5", 0]}
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {"samples": ["3", 0], "vae": ["4", 2]}
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {"filename_prefix": "synthetic_all_ok", "images": ["8", 0]}
+  }
+}

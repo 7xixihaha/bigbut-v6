@@ -1,0 +1,133 @@
+{
+  "version": "v6",
+  "project": {"id": "v6-bridge", "name": "桥接v2测试项目", "episode_no": 1},
+  "source": {"type": "novel", "filename": "", "raw_text": "开篇原文。", "normalized_text": "", "profile": {"genre": "玄幻"}},
+  "story": {"logline": "少年逆命改天。", "bible": {"title": "逆命"},
+            "episode_plan": [{"no": 1, "title": "第一集", "brief": "本集大纲：初遇"}]},
+  "episodes": [
+    {
+      "no": 1,
+      "title": "第一集",
+      "status": "script_ready",
+      "script": "第一场：山门前的对话。",
+      "brief": "本集大纲：初遇",
+      "scenes": [
+        {"no": 1, "location": "山门之前", "time": "黄昏", "interior_exterior": "外景", "light": "逆光",
+         "characters": ["主角", "师父"], "blocking": "主角立于阶下", "props": ["木剑"],
+         "start_state": "山门紧闭", "action": "主角推门而入",
+         "dialogue": [
+           {"character": "主角", "line": "师父，我回来了。", "delivery": "喘息"},
+           {"character": "师父", "line": "回来得倒快。", "delivery": "冷淡"}
+         ],
+         "end_state": "二人对峙", "transition": "切至大殿"},
+        {"no": 2},
+        {"no": 3, "location": "地点3", "action": "长"},
+        {"no": 4, "location": "地点4"},
+        {"no": 5, "location": "地点5"},
+        {"no": 6, "location": "地点6"},
+        {"no": 7, "location": "地点7"},
+        {"no": 8, "location": "地点8"},
+        {"no": 9, "location": "地点9"},
+        {"no": 10, "location": "地点10"},
+        {"no": 11, "location": "地点11"},
+        {"no": 12, "location": "地点12"},
+        {"no": 13, "location": "地点13"},
+        {"no": 14, "location": "地点14"},
+        {"no": 15, "location": "地点15"},
+        {"no": 16, "location": "地点16"},
+        {"no": 17, "location": "地点17"},
+        {"no": 18, "location": "地点18"},
+        {"no": 19, "location": "地点19"},
+        {"no": 20, "location": "地点20"},
+        {"no": 21, "location": "地点21"},
+        {"no": 22, "location": "地点22"}
+      ],
+      "work": {
+        "segments": [
+          {"id": "01", "duration": 8, "mode": "I2V",
+           "prompt": "五要素提示词1：主体/动作/镜头/光影/氛围",
+           "dialogue": "", "speaker": "旁白",
+           "refs": {"pictures": [], "audios": [], "first_frame": ""},
+           "video_path": "", "status": "pending"},
+          {"id": "02", "duration": 8, "mode": "DIGITAL_HUMAN",
+           "prompt": "数字人提示词2：主角面对山门开口",
+           "dialogue": "", "speaker": "主角", "speaker_id": "char_hero",
+           "refs": {"pictures": [], "audios": [],
+                    "first_frame": "/nonexistent/v6b/alice/ref/hero_front.png"},
+           "video_path": "", "status": "pending"},
+          {"id": "03", "duration": 8, "mode": "T2V",
+           "prompt": "五要素提示词3：庭院全景收尾",
+           "dialogue": "无台词。", "speaker": "旁白",
+           "refs": {"pictures": [], "audios": [], "first_frame": ""},
+           "video_path": "", "status": "pending",
+           "shots": [
+             {"shot": "1", "size": "中景", "camera": "固定", "start": 0.0, "end": 4.0, "action": "他推门而入"},
+             {"shot": "2", "size": "特写", "camera": "缓推", "start": 4.0, "end": 6.0, "action": "门闩落下"},
+             {"shot": "3", "size": "全景", "camera": "拉远", "start": 6.0, "end": 8.0, "action": "他走入庭院"}
+           ]}
+        ],
+        "shoot_plan": {},
+        "final_video": "",
+        "timeline": {
+          "tracks": [
+            {"id": "V1", "clips": [
+              {"id": "clip_a", "start": 0.0, "end": 8.0, "in": 0.0, "out": 8.0,
+               "label": "段01", "meta": {"segment_id": "01"}},
+              {"id": "clip_b", "start": 8.0, "end": 16.0, "in": 0.0, "out": 8.0,
+               "label": "段02", "meta": {"segment_id": "02"}},
+              {"id": "clip_c", "start": 16.0, "end": 24.0, "in": 2.0, "out": 10.0,
+               "label": "段09", "meta": {"segment_id": "09"}}
+            ]},
+            {"id": "A1", "clips": [{"id": "a1", "start": 0.0, "end": 8.0}]}
+          ]
+        }
+      }
+    }
+  ],
+  "assets": {
+    "characters": [
+      {"id": "char_hero", "name": "主角", "category": "character",
+       "reference_images": ["/nonexistent/v6b/alice/ref/hero_front.png"],
+       "prompt": "统一画风角色立绘提示词", "negative_prompt": "低质量，模糊",
+       "status": "approved"}
+    ],
+    "scenes": [
+      {"id": "scene_gate", "name": "山门", "category": "scene",
+       "reference_images": [], "prompt": "山门空镜提示词",
+       "negative_prompt": "", "status": "approved"}
+    ],
+    "props": [],
+    "voices": [
+      {"id": "voice_1", "name": "主角", "age": "青年", "identity": "逆命少年",
+       "timbre": "沙哑低沉", "speed": "中速", "accent": "普通话",
+       "personality": "倔", "sample_text": "师父，我回来了。"},
+      {"id": "voice_2", "name": "角色2", "age": "中年", "identity": "身份2",
+       "timbre": "音色2", "speed": "中速", "accent": "普通话",
+       "personality": "克制", "sample_text": "样例台词2。"},
+      {"id": "voice_3", "name": "角色3", "age": "老年", "identity": "身份3",
+       "timbre": "音色3", "speed": "慢速", "accent": "普通话",
+       "personality": "沉稳", "sample_text": "样例台词3。"},
+      {"id": "voice_4", "name": "角色4", "age": "青年", "identity": "身份4",
+       "timbre": "音色4", "speed": "中速", "accent": "普通话",
+       "personality": "克制", "sample_text": "样例台词4。"},
+      {"id": "voice_5", "name": "角色5", "age": "青年", "identity": "身份5",
+       "timbre": "音色5", "speed": "中速", "accent": "普通话",
+       "personality": "克制", "sample_text": "样例台词5。"},
+      {"id": "voice_6", "name": "角色6", "age": "青年", "identity": "身份6",
+       "timbre": "音色6", "speed": "中速", "accent": "普通话",
+       "personality": "克制", "sample_text": "样例台词6。"},
+      {"id": "voice_7", "name": "角色7", "age": "青年", "identity": "身份7",
+       "timbre": "音色7", "speed": "中速", "accent": "普通话",
+       "personality": "克制", "sample_text": "样例台词7。"},
+      {"id": "voice_8", "name": "角色8", "age": "青年", "identity": "身份8",
+       "timbre": "音色8", "speed": "中速", "accent": "普通话",
+       "personality": "克制", "sample_text": "样例台词8。"},
+      {"id": "voice_9", "name": "角色9", "age": "青年", "identity": "身份9",
+       "timbre": "音色9", "speed": "中速", "accent": "普通话",
+       "personality": "克制", "sample_text": "样例台词9。"},
+      {"id": "voice_10", "name": "角色10", "age": "青年", "identity": "身份10",
+       "timbre": "音色10", "speed": "中速", "accent": "普通话",
+       "personality": "克制", "sample_text": "样例台词10。"}
+    ]
+  }
+}
